@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trends — MMTIS</title>
+<meta name="description" content="Trend charts: Moon Cycle, Fishing Activity Score, Marine Intelligence Score, and Weather Trend." />
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+
+<link rel="stylesheet" href="../styles/variables.css" />
+<link rel="stylesheet" href="../styles/base.css" />
+<link rel="stylesheet" href="../styles/layout.css" />
+<link rel="stylesheet" href="../styles/components.css" />
+<link rel="stylesheet" href="../styles/animations.css" />
+<link rel="stylesheet" href="../styles/modules.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <header class="bridge-strip glass-card">
+    <div class="brand">
+      <div class="brand__mark"><i class="bi bi-graph-up" aria-hidden="true"></i></div>
+      <div>
+        <div class="brand__title">MMTIS</div>
+        <div class="brand__subtitle">Trends</div>
+      </div>
+    </div>
+    <div id="nav-root"></div>
+  </header>
+
+  <section aria-label="Trend charts">
+    <div class="section-eyebrow">29-Day Window (14 Days Back \u2192 Today \u2192 14 Days Forward)</div>
+    <div class="chart-grid">
+
+      <div class="glass-card chart-card enter-up">
+        <div class="chart-card__title">Moon Cycle</div>
+        <div class="chart-card__canvas-wrap"><canvas id="moon-cycle-chart"></canvas></div>
+        <div class="chart-card__caption">Real synodic-month illumination \u2014 identical math to the rest of the app, no approximation.</div>
+      </div>
+
+      <div class="glass-card chart-card enter-up">
+        <div class="chart-card__title">Fishing Activity Score</div>
+        <div class="chart-card__canvas-wrap"><canvas id="fishing-activity-chart"></canvas></div>
+        <div class="chart-card__caption">Computed daily by the real Marine Intelligence Engine, using real moon/tide astronomy blended with an illustrative variation of today's live weather/wind/wave reading.</div>
+      </div>
+
+      <div class="glass-card chart-card enter-up">
+        <div class="chart-card__title">Marine Intelligence Score</div>
+        <div class="chart-card__canvas-wrap"><canvas id="marine-score-chart"></canvas></div>
+        <div class="chart-card__caption">Same engine output shown on the dashboard dial, plotted across the 29-day window.</div>
+      </div>
+
+      <div class="glass-card chart-card enter-up">
+        <div class="chart-card__title">Weather Trend</div>
+        <div class="chart-card__canvas-wrap"><canvas id="weather-trend-chart"></canvas></div>
+        <div class="chart-card__caption">Illustrative variation around today's live Open-Meteo reading \u2014 will become a real forecast series once the weather service is extended to multi-day data.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <span>MMTIS · Trends · Phase 5</span>
+    <span>Moon/tide curves are real astronomy; weather/wind/wave day-to-day variation is illustrative until live multi-day forecasts are wired in.</span>
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script type="module" src="../js/pages/trendsPage.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+/* ==========================================================================
+   HIJRI TIMELINE MODULE
+   ========================================================================== */
+
+.hijri-calendar {
+  padding: var(--sp-6);
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.hijri-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-5);
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.hijri-calendar__month-label {
+  font-size: var(--fs-lg);
+}
+
+.hijri-calendar__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.hijri-calendar__nav-btn,
+.hijri-calendar__today-btn {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--c-moonlight);
+  transition: background var(--dur-fast);
+}
+
+.hijri-calendar__today-btn {
+  width: auto;
+  padding: 0 var(--sp-4);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.hijri-calendar__nav-btn:hover,
+.hijri-calendar__today-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hijri-calendar__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
+.hijri-calendar__weekdays span {
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--c-haze-500);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hijri-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--sp-2);
+}
+
+.hijri-day {
+  position: relative;
+  aspect-ratio: 1 / 0.85;
+  border-radius: var(--r-sm);
+  padding: var(--sp-2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  transition: transform var(--dur-fast), border-color var(--dur-fast);
+}
+
+.hijri-day:hover:not(.hijri-day--blank) {
+  transform: translateY(-2px);
+  border-color: var(--c-glass-border);
+}
+
+.hijri-day--blank {
+  background: transparent;
+  pointer-events: none;
+}
+
+.hijri-day--spring { background: rgba(255, 122, 89, 0.10); }
+.hijri-day--neap   { background: rgba(74, 143, 224, 0.10); }
+
+.hijri-day--principal {
+  border-color: rgba(46, 230, 201, 0.4);
+  box-shadow: 0 0 0 1px rgba(46, 230, 201, 0.15) inset;
+}
+
+.hijri-day--today {
+  border-color: var(--c-current-teal);
+  box-shadow: var(--glow-teal);
+}
+
+.hijri-day__greg {
+  font-family: var(--f-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--c-moonlight);
+}
+
+.hijri-day__hijri {
+  font-size: var(--fs-xs);
+  color: var(--c-haze-500);
+}
+
+.hijri-day__badge {
+  position: absolute;
+  top: var(--sp-2);
+  right: var(--sp-2);
+  font-size: 0.85rem;
+  color: var(--c-current-teal);
+}
+
+/* ---------- Legend ---------- */
+.hijri-calendar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-glass-border);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--c-haze-300);
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.legend-swatch--spring { background: var(--c-patrol-coral); }
+.legend-swatch--neap { background: var(--c-tide-blue); }
+
+.legend-badge-icon { color: var(--c-current-teal); }
+
+/* ---------- Day detail strip ---------- */
+.hijri-day-detail {
+  margin-top: var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--c-glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.hijri-day-detail__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--c-haze-300);
+}
+
+.text-muted { color: var(--c-haze-500); }
+
+@media (max-width: 640px) {
+  .hijri-calendar { padding: var(--sp-4); }
+  .hijri-day__hijri { display: none; }
+  .hijri-day { aspect-ratio: 1 / 1; }
+}

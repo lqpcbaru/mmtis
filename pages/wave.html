@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wave — MMTIS</title>
+<meta name="description" content="Wave module: wave height, period, direction and sea condition." />
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+
+<link rel="stylesheet" href="../styles/variables.css" />
+<link rel="stylesheet" href="../styles/base.css" />
+<link rel="stylesheet" href="../styles/layout.css" />
+<link rel="stylesheet" href="../styles/components.css" />
+<link rel="stylesheet" href="../styles/animations.css" />
+<link rel="stylesheet" href="../styles/modules.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <header class="bridge-strip glass-card">
+    <div class="brand">
+      <div class="brand__mark"><i class="bi bi-tsunami" aria-hidden="true"></i></div>
+      <div>
+        <div class="brand__title">MMTIS</div>
+        <div class="brand__subtitle">Wave Module</div>
+      </div>
+    </div>
+    <div id="nav-root"></div>
+  </header>
+
+  <section aria-label="Wave readings">
+    <div class="section-eyebrow">Wave Intelligence</div>
+    <div class="module-page-grid">
+      <div id="wave-hero-root"></div>
+      <div id="wave-detail-root"></div>
+    </div>
+  </section>
+
+  <section aria-label="Wave patrol note">
+    <div id="wave-note-root"></div>
+  </section>
+
+  <footer class="app-footer">
+    <span>MMTIS · Wave Module · Phase 3</span>
+    <span>Douglas sea-state classification is a standard reference scale, not a live marine warning feed.</span>
+  </footer>
+
+</div>
+
+<script type="module" src="../js/pages/wavePage.js"></script>
+</body>
+</html>

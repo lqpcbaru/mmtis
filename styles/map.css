@@ -1,0 +1,117 @@
+/* ==========================================================================
+   MARINE MAP MODULE
+   ========================================================================== */
+
+.map-shell {
+  padding: var(--sp-2);
+  overflow: hidden;
+}
+
+#marine-map {
+  width: 100%;
+  height: 68vh;
+  min-height: 420px;
+  border-radius: var(--r-md);
+  background: var(--c-abyss-900);
+}
+
+/* ---------- Leaflet chrome re-themed to match the console ---------- */
+.leaflet-popup-content-wrapper {
+  background: var(--c-abyss-800);
+  color: var(--c-moonlight);
+  border-radius: var(--r-md);
+  border: 1px solid var(--c-glass-border);
+  box-shadow: var(--shadow-panel);
+}
+
+.leaflet-popup-tip {
+  background: var(--c-abyss-800);
+  border: 1px solid var(--c-glass-border);
+}
+
+.leaflet-popup-content {
+  font-family: var(--f-body);
+  font-size: var(--fs-sm);
+  margin: var(--sp-3) var(--sp-4);
+}
+
+.map-popup__title {
+  font-family: var(--f-display);
+  font-weight: 600;
+  margin-bottom: var(--sp-2);
+}
+
+.map-popup__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-size: var(--fs-xs);
+  color: var(--c-haze-300);
+  padding: 2px 0;
+}
+
+.map-popup__note {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--c-haze-500);
+  max-width: 26ch;
+}
+
+.leaflet-control-layers {
+  background: var(--c-abyss-800) !important;
+  color: var(--c-moonlight) !important;
+  border: 1px solid var(--c-glass-border) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: var(--shadow-panel) !important;
+}
+
+.leaflet-control-layers-toggle {
+  filter: invert(1);
+}
+
+.leaflet-control-attribution {
+  background: rgba(10, 21, 34, 0.75) !important;
+  color: var(--c-haze-500) !important;
+}
+
+.leaflet-control-attribution a { color: var(--c-haze-300) !important; }
+
+.leaflet-control-zoom a {
+  background: var(--c-abyss-800) !important;
+  color: var(--c-moonlight) !important;
+  border-color: var(--c-glass-border) !important;
+}
+
+/* ---------- Custom marker divIcons ---------- */
+.map-marker {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.map-marker--station {
+  background: var(--c-current-teal);
+  box-shadow: 0 0 12px var(--c-current-teal);
+}
+
+.map-marker--vessel {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--c-caution-amber);
+  transform: rotate(45deg);
+}
+
+/* ---------- Legend ---------- */
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-2) 0;
+}
+
+@media (max-width: 640px) {
+  #marine-map { height: 56vh; min-height: 340px; }
+}

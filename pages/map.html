@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Marine Map — MMTIS</title>
+<meta name="description" content="Marine map: nautical chart overlay, live fishing-suitability hotspots, and an AIS vessel layer." />
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+
+<link rel="stylesheet" href="../styles/variables.css" />
+<link rel="stylesheet" href="../styles/base.css" />
+<link rel="stylesheet" href="../styles/layout.css" />
+<link rel="stylesheet" href="../styles/components.css" />
+<link rel="stylesheet" href="../styles/animations.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="../styles/map.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <header class="bridge-strip glass-card">
+    <div class="brand">
+      <div class="brand__mark"><i class="bi bi-geo-alt" aria-hidden="true"></i></div>
+      <div>
+        <div class="brand__title">MMTIS</div>
+        <div class="brand__subtitle">Marine Map</div>
+      </div>
+    </div>
+    <div id="nav-root"></div>
+  </header>
+
+  <section aria-label="Marine map">
+    <div class="section-eyebrow">Nautical Chart &amp; Hotspots</div>
+    <div class="map-shell glass-card">
+      <div id="marine-map"></div>
+    </div>
+    <div class="map-legend">
+      <span class="legend-item"><i class="legend-swatch" style="background:#4a8fe0"></i> Very Low / Low suitability</span>
+      <span class="legend-item"><i class="legend-swatch" style="background:#ffb648"></i> Moderate suitability</span>
+      <span class="legend-item"><i class="legend-swatch" style="background:#ff5f5f"></i> High / Very High suitability</span>
+      <span class="legend-item"><i class="bi bi-geo-alt-fill legend-badge-icon"></i> Station reference point</span>
+      <span class="legend-item"><i class="bi bi-square-fill legend-badge-icon"></i> AIS vessel (demo)</span>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <span>MMTIS · Marine Map · Phase 5</span>
+    <span>Hotspot zones apply the live Fishing Activity Score plus a general habitat modifier — not per-zone sensor data. AIS layer is wired to the real aisstream.io contract; demo vessels shown until an API key is configured.</span>
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="../js/pages/mapPage.js"></script>
+</body>
+</html>

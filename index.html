@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MMTIS — Marine Moon &amp; Tide Intelligence System</title>
+<meta name="description" content="Marine intelligence dashboard for fisheries monitoring: moon phase, Hijri calendar, tide, weather, wind, wave and patrol recommendations." />
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+<link rel="stylesheet" href="styles/variables.css" />
+<link rel="stylesheet" href="styles/base.css" />
+<link rel="stylesheet" href="styles/layout.css" />
+<link rel="stylesheet" href="styles/components.css" />
+<link rel="stylesheet" href="styles/animations.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ BRIDGE STRIP (date / hijri / moon) ============ -->
+  <div id="bridge-strip-root">
+    <div class="bridge-strip glass-card">
+      <div class="skeleton skeleton-text" style="width:180px;height:20px"></div>
+      <div class="skeleton skeleton-text" style="width:260px;height:20px"></div>
+    </div>
+  </div>
+
+  <div id="nav-root"></div>
+
+  <!-- ============ CONSOLE: hero dial + instrument grid ============ -->
+  <section class="console" aria-label="Marine intelligence overview">
+    <div id="dial-hero-root">
+      <div class="dial-hero glass-card">
+        <div class="skeleton" style="width:220px;height:220px;border-radius:50%"></div>
+        <div class="skeleton skeleton-text" style="width:70%"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-eyebrow">Live Instrument Readouts</div>
+      <div id="instrument-grid-root" class="instrument-grid">
+        <div class="instrument-card glass-card">
+          <div class="skeleton" style="width:38px;height:38px;border-radius:10px"></div>
+          <div class="skeleton skeleton-text" style="width:60%;height:32px"></div>
+          <div class="skeleton skeleton-text" style="width:90%"></div>
+        </div>
+        <div class="instrument-card glass-card">
+          <div class="skeleton" style="width:38px;height:38px;border-radius:10px"></div>
+          <div class="skeleton skeleton-text" style="width:60%;height:32px"></div>
+          <div class="skeleton skeleton-text" style="width:90%"></div>
+        </div>
+        <div class="instrument-card glass-card">
+          <div class="skeleton" style="width:38px;height:38px;border-radius:10px"></div>
+          <div class="skeleton skeleton-text" style="width:60%;height:32px"></div>
+          <div class="skeleton skeleton-text" style="width:90%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PATROL RECOMMENDATION BANNER ============ -->
+  <section aria-label="Patrol recommendation">
+    <div class="section-eyebrow">Patrol Recommendation</div>
+    <div id="patrol-banner-root">
+      <div class="patrol-banner glass-card">
+        <div class="skeleton" style="width:52px;height:52px;border-radius:16px"></div>
+        <div class="skeleton skeleton-text" style="width:40%"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOTTOM ROW: fishing activity / moon / hijri ============ -->
+  <section aria-label="Fishing activity, moon and Hijri reference">
+    <div class="section-eyebrow">Fisheries &amp; Almanac Reference</div>
+    <div id="bottom-row-root" class="bottom-row">
+      <div class="instrument-card glass-card">
+        <div class="skeleton" style="width:38px;height:38px;border-radius:10px"></div>
+        <div class="skeleton skeleton-text" style="width:50%;height:32px"></div>
+      </div>
+      <div class="instrument-card glass-card">
+        <div class="skeleton" style="width:38px;height:38px;border-radius:10px"></div>
+        <div class="skeleton skeleton-text" style="width:50%;height:32px"></div>
+      </div>
+      <div class="instrument-card glass-card">
+        <div class="skeleton" style="width:38px;height:38px;border-radius:10px"></div>
+        <div class="skeleton skeleton-text" style="width:50%;height:32px"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <span>MMTIS · Marine Moon &amp; Tide Intelligence System · Phase 1 — UI &amp; Dashboard</span>
+    <span>Environmental suitability estimates only — not evidence of unlawful activity.</span>
+  </footer>
+
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

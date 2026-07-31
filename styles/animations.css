@@ -1,0 +1,62 @@
+/* ==========================================================================
+   MMTIS ANIMATIONS
+   ========================================================================== */
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dialGlowPulse {
+  0%, 100% { filter: drop-shadow(0 0 6px currentColor); }
+  50%      { filter: drop-shadow(0 0 16px currentColor); }
+}
+
+@keyframes causticDrift {
+  0%   { background-position: 0% 0%, 100% 0%; }
+  50%  { background-position: 8% 6%, 92% 4%; }
+  100% { background-position: 0% 0%, 100% 0%; }
+}
+
+@keyframes moonGlow {
+  0%, 100% { box-shadow: 0 0 0 rgba(238,243,249,0); }
+  50%      { box-shadow: 0 0 18px rgba(238,243,249,0.18); }
+}
+
+/* ---------- Applied classes ---------- */
+
+/* Staggered entrance for dashboard sections (delay set inline via style attr) */
+.enter-up {
+  animation: fadeInUp var(--dur-med) var(--ease-out) both;
+}
+
+.dial__progress--glow {
+  animation: dialGlowPulse 3.2s ease-in-out infinite;
+}
+
+/* Ambient background caustic light drift, applied to body via ::before */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(600px 320px at 20% 15%, rgba(46,230,201,0.05), transparent 60%),
+    radial-gradient(500px 300px at 85% 25%, rgba(74,143,224,0.06), transparent 60%);
+  animation: causticDrift 22s ease-in-out infinite;
+}
+
+.moon-badge {
+  animation: moonGlow 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .moon-badge { animation: none; }
+  .dial__progress--glow { animation: none; }
+}

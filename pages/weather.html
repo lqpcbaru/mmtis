@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Weather — MMTIS</title>
+<meta name="description" content="Weather module: temperature, humidity, pressure, visibility and rain probability." />
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+
+<link rel="stylesheet" href="../styles/variables.css" />
+<link rel="stylesheet" href="../styles/base.css" />
+<link rel="stylesheet" href="../styles/layout.css" />
+<link rel="stylesheet" href="../styles/components.css" />
+<link rel="stylesheet" href="../styles/animations.css" />
+<link rel="stylesheet" href="../styles/modules.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <header class="bridge-strip glass-card">
+    <div class="brand">
+      <div class="brand__mark"><i class="bi bi-cloud-sun" aria-hidden="true"></i></div>
+      <div>
+        <div class="brand__title">MMTIS</div>
+        <div class="brand__subtitle">Weather Module</div>
+      </div>
+    </div>
+    <div id="nav-root"></div>
+  </header>
+
+  <section aria-label="Weather readings">
+    <div class="section-eyebrow">Weather Intelligence</div>
+    <div class="module-page-grid">
+      <div id="weather-hero-root"></div>
+      <div id="weather-detail-root"></div>
+    </div>
+  </section>
+
+  <section aria-label="Weather patrol note">
+    <div id="weather-note-root"></div>
+  </section>
+
+  <footer class="app-footer">
+    <span>MMTIS · Weather Module · Phase 3</span>
+    <span>Environmental snapshot only — always confirm with live station instruments before operational decisions.</span>
+  </footer>
+
+</div>
+
+<script type="module" src="../js/pages/weatherPage.js"></script>
+</body>
+</html>

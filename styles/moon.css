@@ -1,0 +1,101 @@
+/* ==========================================================================
+   MOON WHEEL MODULE
+   (shared .module-page-grid / .module-detail styles live in layout.css and
+   components.css — this file holds only wheel-specific styling)
+   ========================================================================== */
+
+/* ---------- Wheel ---------- */
+.moon-wheel {
+  position: relative;
+  width: 360px;
+  height: 360px;
+  margin: var(--sp-6) auto;
+}
+
+.moon-wheel__ring {
+  position: absolute;
+  inset: 0;
+}
+
+.moon-wheel__node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 76px;
+  margin-left: -38px;
+  margin-top: -38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-2);
+  border-radius: var(--r-md);
+  transition: background var(--dur-fast), transform var(--dur-med) var(--ease-out);
+}
+
+.moon-wheel__node:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.moon-wheel__node--active {
+  background: rgba(46, 230, 201, 0.10);
+  box-shadow: inset 0 0 0 1px rgba(46, 230, 201, 0.35);
+}
+
+.moon-wheel__node-label {
+  font-size: var(--fs-xs);
+  color: var(--c-haze-300);
+  text-align: center;
+  line-height: 1.25;
+}
+
+.moon-wheel__node--active .moon-wheel__node-label {
+  color: var(--c-current-teal);
+  font-weight: 600;
+}
+
+.moon-wheel__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 140px;
+  text-align: center;
+}
+
+.moon-wheel__center-label {
+  font-size: var(--fs-xs);
+  color: var(--c-haze-500);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: var(--sp-2);
+}
+
+.moon-wheel__center-phase {
+  font-family: var(--f-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-moonlight);
+}
+
+/* Faint connecting ring behind the nodes, purely decorative */
+.moon-wheel::before {
+  content: "";
+  position: absolute;
+  inset: 44px;
+  border-radius: 50%;
+  border: 1px dashed var(--c-abyss-700);
+}
+
+@media (max-width: 980px) {
+  .moon-wheel { width: 300px; height: 300px; }
+}
+
+@media (max-width: 640px) {
+  .moon-wheel { width: 280px; height: 280px; margin: var(--sp-4) auto; }
+  .moon-wheel__node { width: 64px; margin-left: -32px; margin-top: -32px; }
+}

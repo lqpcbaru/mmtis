@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tide — MMTIS</title>
+<meta name="description" content="Tide module: current tide, high/low tide, next tide, tidal range, spring/neap regime, and fishing/enforcement impact." />
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+
+<link rel="stylesheet" href="../styles/variables.css" />
+<link rel="stylesheet" href="../styles/base.css" />
+<link rel="stylesheet" href="../styles/layout.css" />
+<link rel="stylesheet" href="../styles/components.css" />
+<link rel="stylesheet" href="../styles/animations.css" />
+<link rel="stylesheet" href="../styles/modules.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <header class="bridge-strip glass-card">
+    <div class="brand">
+      <div class="brand__mark"><i class="bi bi-water" aria-hidden="true"></i></div>
+      <div>
+        <div class="brand__title">MMTIS</div>
+        <div class="brand__subtitle">Tide Module</div>
+      </div>
+    </div>
+    <div id="nav-root"></div>
+  </header>
+
+  <section aria-label="Tide curve and readings">
+    <div class="section-eyebrow">Tide Intelligence</div>
+    <div class="module-page-grid">
+      <div id="tide-curve-root"></div>
+      <div id="tide-detail-root"></div>
+    </div>
+  </section>
+
+  <section aria-label="Tide impact notes">
+    <div class="section-eyebrow">What This Tide Means</div>
+    <div id="tide-impact-root"></div>
+  </section>
+
+  <footer class="app-footer">
+    <span>MMTIS · Tide Module · Phase 3</span>
+    <span>Tide height is sourced live from Open-Meteo Marine (or an authoritative provider if a WorldTides key is configured); spring/neap regime is real moon-age astronomy. Coastal accuracy is limited \u2014 confirm operationally with harbour tide tables.</span>
+  </footer>
+
+</div>
+
+<script type="module" src="../js/pages/tidePage.js"></script>
+</body>
+</html>

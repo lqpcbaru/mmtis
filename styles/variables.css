@@ -1,0 +1,89 @@
+/* ==========================================================================
+   MMTIS DESIGN TOKENS
+   Theme concept: "Bridge Console" — a fisheries patrol vessel's night bridge.
+   Deep abyssal navy hull, bioluminescent teal instrumentation, brass-glow
+   dial for the Marine Intelligence Score, coral navigation-light accents
+   for patrol alerts. Every color/number below is referenced — never
+   hard-coded — throughout the component stylesheets.
+   ========================================================================== */
+
+:root {
+  /* ---------- Color: surfaces ---------- */
+  --c-abyss-950: #050b14;          /* page background — deep open water at night */
+  --c-abyss-900: #0a1522;          /* panel base tone (before glass tint) */
+  --c-abyss-800: #101e30;          /* raised panel / hover surface */
+  --c-abyss-700: #17293e;          /* borders, dividers */
+  --c-glass-fill: rgba(16, 30, 48, 0.55);
+  --c-glass-border: rgba(140, 180, 210, 0.14);
+  --c-glass-highlight: rgba(255, 255, 255, 0.06);
+
+  /* ---------- Color: ink ---------- */
+  --c-moonlight: #eef3f9;          /* primary text — moonlight on water */
+  --c-haze-300: #a9bccd;           /* secondary text */
+  --c-haze-500: #6b8199;           /* muted / meta text */
+  --c-haze-700: #44586c;           /* disabled / faint */
+
+  /* ---------- Color: accents ---------- */
+  --c-current-teal: #2ee6c9;       /* primary accent — current & flow data */
+  --c-current-teal-dim: #1a8f7c;
+  --c-tide-blue: #4a8fe0;          /* secondary accent — tide & water data */
+  --c-tide-blue-dim: #2c5a94;
+  --c-patrol-coral: #ff7a59;       /* alert / high-priority patrol accent */
+  --c-caution-amber: #ffb648;      /* moderate / caution state */
+  --c-calm-green: #52d68a;         /* low-activity / calm state */
+
+  /* ---------- Score band colors (Fishing Activity / Marine Score) ---------- */
+  --c-band-very-low: #4a8fe0;
+  --c-band-low: #52d68a;
+  --c-band-moderate: #ffb648;
+  --c-band-high: #ff9a4d;
+  --c-band-very-high: #ff5f5f;
+
+  /* ---------- Typography ---------- */
+  --f-display: 'Space Grotesk', 'Segoe UI', sans-serif;   /* headers, dial numerals */
+  --f-body: 'Inter', 'Segoe UI', sans-serif;               /* UI copy */
+  --f-mono: 'IBM Plex Mono', 'Courier New', monospace;     /* instrument readouts */
+
+  --fs-xs: 0.6875rem;   /* 11px */
+  --fs-sm: 0.8125rem;   /* 13px */
+  --fs-base: 0.9375rem; /* 15px */
+  --fs-md: 1.0625rem;   /* 17px */
+  --fs-lg: 1.375rem;    /* 22px */
+  --fs-xl: 1.875rem;    /* 30px */
+  --fs-2xl: 2.75rem;    /* 44px */
+  --fs-3xl: 4rem;       /* 64px — dial numeral */
+
+  /* ---------- Spacing scale ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --sp-9: 56px;
+
+  /* ---------- Radius ---------- */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  /* ---------- Shadow / glow ---------- */
+  --shadow-panel: 0 20px 60px -20px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0,0,0,0.25);
+  --glow-teal: 0 0 24px rgba(46, 230, 201, 0.35);
+  --glow-coral: 0 0 24px rgba(255, 122, 89, 0.4);
+  --glow-amber: 0 0 22px rgba(255, 182, 72, 0.35);
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-med: 420ms;
+  --dur-slow: 900ms;
+
+  /* ---------- Layout ---------- */
+  --container-max: 1360px;
+  --z-header: 50;
+  --z-tooltip: 80;
+}

@@ -1,0 +1,156 @@
+/* ==========================================================================
+   TIDE / WEATHER / WIND / WAVE MODULES
+   (shared .module-page-grid lives in layout.css, shared .module-detail /
+   .detail-grid / .impact-notes live in components.css — this file holds
+   only what's specific to these four modules.)
+   ========================================================================== */
+
+/* ---------- Tide curve ---------- */
+.tide-curve {
+  display: block;
+}
+
+.tide-curve svg {
+  width: 100%;
+  height: auto;
+}
+
+.tide-curve__tick {
+  fill: var(--c-haze-500);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  text-anchor: middle;
+}
+
+.tide-curve__label {
+  fill: var(--c-haze-300);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.tide-curve__point--high { fill: var(--c-patrol-coral); }
+.tide-curve__point--low { fill: var(--c-tide-blue); }
+.tide-curve__point--now {
+  fill: var(--c-current-teal);
+  filter: drop-shadow(0 0 5px var(--c-current-teal));
+}
+
+.tide-curve__now-line {
+  stroke: var(--c-current-teal);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0.5;
+}
+
+.tide-curve__caption {
+  display: block;
+  margin-top: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--c-haze-500);
+}
+
+/* ---------- Large compass variant (Wind module hero) ---------- */
+.compass--lg {
+  width: 220px;
+  height: 220px;
+}
+
+.compass--lg .compass__cardinal { font-size: 9px; }
+
+/* ---------- Generic state badge (sea state, Beaufort force, etc.) ---------- */
+.state-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.state-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* ---------- Module hero (icon + big reading, used by Weather/Wind/Wave pages) ---------- */
+.module-hero {
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  text-align: center;
+}
+
+.module-hero__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-md);
+  display: grid;
+  place-items: center;
+  font-size: 1.75rem;
+  background: rgba(74, 143, 224, 0.14);
+  color: var(--c-tide-blue);
+}
+
+.module-hero__value {
+  font-family: var(--f-display);
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.module-hero__unit {
+  font-size: var(--fs-sm);
+  color: var(--c-haze-500);
+}
+
+/* ---------- Chart cards (Trends page) ---------- */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-5);
+}
+
+.chart-card {
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.chart-card__title {
+  font-family: var(--f-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.chart-card__caption {
+  font-size: var(--fs-xs);
+  color: var(--c-haze-500);
+}
+
+.chart-card__canvas-wrap {
+  position: relative;
+  height: 260px;
+}
+
+.chart-card__canvas-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (max-width: 900px) {
+  .chart-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .compass--lg { width: 180px; height: 180px; }
+}

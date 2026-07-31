@@ -1,0 +1,607 @@
+/* ==========================================================================
+   MMTIS COMPONENTS
+   ========================================================================== */
+
+/* ---------- Glass panel base (shared by every card in the app) ---------- */
+.glass-card {
+  position: relative;
+  background: var(--c-glass-fill);
+  border: 1px solid var(--c-glass-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  overflow: hidden;
+}
+
+.glass-card::before {
+  /* top hairline highlight — glass edge catching light */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--c-glass-highlight) 40%, transparent);
+}
+
+/* ---------- Brand mark ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.brand__mark {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(155deg, var(--c-tide-blue-dim), var(--c-current-teal-dim));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+  color: var(--c-moonlight);
+  font-size: 1.15rem;
+}
+
+.brand__title {
+  font-family: var(--f-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brand__subtitle {
+  font-size: var(--fs-xs);
+  color: var(--c-haze-500);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Bridge strip readouts ---------- */
+.readouts {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  flex-wrap: wrap;
+}
+
+.readout {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.readout__icon {
+  color: var(--c-current-teal);
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.readout__label {
+  font-size: var(--fs-xs);
+  color: var(--c-haze-500);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+}
+
+.readout__value {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-moonlight);
+  display: block;
+}
+
+/* ---------- Instrument card (generic reusable data card) ---------- */
+.instrument-card {
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  transition: transform var(--dur-med) var(--ease-out), border-color var(--dur-med);
+}
+
+.instrument-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(140, 180, 210, 0.28);
+}
+
+.instrument-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.instrument-card__title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.instrument-card__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-sm);
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  background: rgba(74, 143, 224, 0.14);
+  color: var(--c-tide-blue);
+  flex-shrink: 0;
+}
+
+.instrument-card__title {
+  font-family: var(--f-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-moonlight);
+}
+
+.instrument-card__subtitle {
+  font-size: var(--fs-xs);
+  color: var(--c-haze-500);
+  margin-top: 2px;
+}
+
+.instrument-card__primary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+.instrument-card__value {
+  font-family: var(--f-mono);
+  font-size: var(--fs-2xl);
+  font-weight: 500;
+  color: var(--c-moonlight);
+  line-height: 1;
+}
+
+.instrument-card__unit {
+  font-size: var(--fs-sm);
+  color: var(--c-haze-500);
+}
+
+.instrument-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--c-glass-border);
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-xs);
+}
+
+.meta-row__label { color: var(--c-haze-500); }
+.meta-row__value {
+  font-family: var(--f-mono);
+  color: var(--c-haze-300);
+}
+
+/* Accent variants — recolor the icon chip + a soft glow per data domain */
+.instrument-card--tide .instrument-card__icon   { background: rgba(74,143,224,0.16); color: var(--c-tide-blue); }
+.instrument-card--weather .instrument-card__icon{ background: rgba(255,182,72,0.14); color: var(--c-caution-amber); }
+.instrument-card--wind .instrument-card__icon   { background: rgba(46,230,201,0.14); color: var(--c-current-teal); }
+.instrument-card--wave .instrument-card__icon   { background: rgba(74,143,224,0.16); color: var(--c-tide-blue); }
+.instrument-card--current .instrument-card__icon{ background: rgba(46,230,201,0.14); color: var(--c-current-teal); }
+.instrument-card--moon .instrument-card__icon   { background: rgba(238,243,249,0.10); color: var(--c-moonlight); }
+.instrument-card--fishing .instrument-card__icon{ background: rgba(255,122,89,0.14); color: var(--c-patrol-coral); }
+
+/* ---------- Signature element: Marine Intelligence Dial ---------- */
+.dial-hero {
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  text-align: center;
+}
+
+.dial {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.dial svg { width: 100%; height: 100%; }
+
+.dial__track {
+  fill: none;
+  stroke: var(--c-abyss-700);
+  stroke-width: 10;
+}
+
+.dial__progress {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transform-origin: center;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 10px currentColor);
+  transition: stroke-dashoffset var(--dur-slow) var(--ease-out);
+}
+
+.dial__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dial__value {
+  font-family: var(--f-display);
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--c-moonlight);
+}
+
+.dial__unit {
+  font-size: var(--fs-xs);
+  color: var(--c-haze-500);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: var(--sp-1);
+}
+
+.dial-hero__title {
+  font-family: var(--f-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.dial-hero__caption {
+  font-size: var(--fs-sm);
+  color: var(--c-haze-300);
+  max-width: 30ch;
+}
+
+/* Score-band pill */
+.band-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.band-pill::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.band-pill--very-low  { color: var(--c-band-very-low);  background: rgba(74,143,224,0.12); }
+.band-pill--low       { color: var(--c-band-low);       background: rgba(82,214,138,0.12); }
+.band-pill--moderate  { color: var(--c-band-moderate);  background: rgba(255,182,72,0.12); }
+.band-pill--high      { color: var(--c-band-high);      background: rgba(255,154,77,0.12); }
+.band-pill--very-high { color: var(--c-band-very-high); background: rgba(255,95,95,0.14); }
+
+/* ---------- Compass (wind direction instrument) ---------- */
+.compass {
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.compass svg { width: 100%; height: 100%; }
+
+.compass__ring { fill: none; stroke: var(--c-abyss-700); stroke-width: 2; }
+.compass__tick { stroke: var(--c-haze-700); stroke-width: 1.5; }
+.compass__cardinal {
+  font-family: var(--f-mono);
+  font-size: 7px;
+  fill: var(--c-haze-500);
+  text-anchor: middle;
+}
+.compass__needle {
+  stroke: var(--c-current-teal);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px var(--c-current-teal));
+  transform-origin: center;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.compass__hub { fill: var(--c-moonlight); }
+
+/* ---------- Moon badge ---------- */
+.moon-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+  background: var(--c-abyss-800);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+.moon-badge svg { width: 100%; height: 100%; }
+
+.moon-badge--lg { width: 96px; height: 96px; }
+
+/* ---------- Patrol banner ---------- */
+.patrol-banner {
+  padding: var(--sp-5) var(--sp-6);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.patrol-banner__left {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.patrol-banner__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-md);
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.patrol-banner__title {
+  font-family: var(--f-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.patrol-banner__message {
+  font-size: var(--fs-sm);
+  color: var(--c-haze-300);
+}
+
+.patrol-banner__reasons {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.reason-chip {
+  font-size: var(--fs-xs);
+  color: var(--c-haze-300);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--c-glass-border);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+
+/* Priority variants */
+.patrol-banner--calm .patrol-banner__icon    { background: rgba(82,214,138,0.14); color: var(--c-calm-green); }
+.patrol-banner--monitor .patrol-banner__icon { background: rgba(255,182,72,0.14); color: var(--c-caution-amber); }
+.patrol-banner--priority .patrol-banner__icon{ background: rgba(255,122,89,0.16); color: var(--c-patrol-coral); }
+.patrol-banner--priority { border-color: rgba(255,122,89,0.35); box-shadow: var(--glow-coral); }
+
+/* ---------- Skeleton loading state ---------- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-abyss-800);
+  border-radius: var(--r-sm);
+  color: transparent !important;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+.skeleton-text { height: 0.9em; margin: 4px 0; }
+.skeleton-block { height: 100%; width: 100%; }
+
+/* ---------- Small helpers ---------- */
+.trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.trend--up { color: var(--c-patrol-coral); }
+.trend--down { color: var(--c-current-teal); }
+.trend--flat { color: var(--c-haze-500); }
+
+/* ---------- Card-as-link wrapper (dashboard → module pages) ---------- */
+.card-link {
+  display: block;
+  color: inherit;
+}
+
+/* ---------- Nav bar (module tabs, shared across pages) ---------- */
+.nav-bar {
+  display: flex;
+  gap: var(--sp-2);
+  padding: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.nav-bar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--c-haze-300);
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+
+.nav-bar__link:hover {
+  color: var(--c-moonlight);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-bar__link--active {
+  color: var(--c-abyss-950);
+  background: var(--c-current-teal);
+  box-shadow: var(--glow-teal);
+}
+
+/* ---------- Module detail panel (shared: Moon/Tide/Weather/Wind/Wave) ---------- */
+.module-detail {
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.module-detail__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.module-detail__title {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--sp-2);
+}
+
+.module-detail__desc {
+  color: var(--c-haze-300);
+  max-width: 52ch;
+}
+
+.module-detail__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.module-detail__stat-value {
+  font-size: var(--fs-2xl);
+  color: var(--c-current-teal);
+  font-weight: 600;
+  font-family: var(--f-mono);
+}
+
+.module-detail__stat-label {
+  font-size: var(--fs-xs);
+  color: var(--c-haze-500);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--r-md);
+  border: 1px solid var(--c-glass-border);
+}
+
+.detail-row__label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--c-haze-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--sp-2);
+}
+
+.detail-row__label i { color: var(--c-current-teal); }
+
+.detail-row__value {
+  font-size: var(--fs-sm);
+  color: var(--c-moonlight);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.detail-grid .detail-row__value {
+  font-family: var(--f-mono);
+  font-weight: 500;
+}
+
+/* Impact note cards — "What happens / Fishing impact / Enforcement impact"
+   triplet used by the Tide module and reused wherever a module needs the
+   same three-lens explanatory pattern. */
+.impact-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+}
+
+.impact-note {
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--c-glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.impact-note__label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--c-haze-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.impact-note__label i { color: var(--c-current-teal); }
+.impact-note--fishing .impact-note__label i { color: var(--c-patrol-coral); }
+.impact-note--enforcement .impact-note__label i { color: var(--c-caution-amber); }
+
+.impact-note p {
+  font-size: var(--fs-sm);
+  color: var(--c-moonlight);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .detail-grid,
+  .impact-notes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-2) 0;
+  font-size: var(--fs-xs);
+  color: var(--c-haze-700);
+}

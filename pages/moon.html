@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Moon Wheel — MMTIS</title>
+<meta name="description" content="Interactive 8-phase moon wheel with tide type, current strength, fishing and enforcement notes, and recommended patrol strategy per phase." />
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+
+<link rel="stylesheet" href="../styles/variables.css" />
+<link rel="stylesheet" href="../styles/base.css" />
+<link rel="stylesheet" href="../styles/layout.css" />
+<link rel="stylesheet" href="../styles/components.css" />
+<link rel="stylesheet" href="../styles/animations.css" />
+<link rel="stylesheet" href="../styles/moon.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <header class="bridge-strip glass-card">
+    <div class="brand">
+      <div class="brand__mark"><i class="bi bi-compass" aria-hidden="true"></i></div>
+      <div>
+        <div class="brand__title">MMTIS</div>
+        <div class="brand__subtitle">Moon Module</div>
+      </div>
+    </div>
+    <div id="nav-root"></div>
+  </header>
+
+  <section aria-label="Moon phase wheel and detail">
+    <div class="section-eyebrow">Interactive Moon Wheel</div>
+    <div class="module-page-grid">
+      <div class="glass-card" style="display:flex; align-items:center; justify-content:center;">
+        <div id="moon-wheel-root"></div>
+      </div>
+      <div id="moon-detail-root"></div>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <span>MMTIS · Moon Module · Phase 2</span>
+    <span>Notes describe general tidal/fisheries patterns only — not evidence of unlawful activity.</span>
+  </footer>
+
+</div>
+
+<script type="module" src="../js/pages/moonPage.js"></script>
+</body>
+</html>
