@@ -104,6 +104,49 @@
   transform: rotate(45deg);
 }
 
+.map-marker--vms {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--c-tide-blue);
+  border-color: rgba(255,255,255,0.9);
+}
+
+.map-marker--reef {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--c-calm-green);
+}
+
+/* ---------- Popup risiko (ciri klik-untuk-maklumat) ---------- */
+.map-popup__risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px var(--sp-3);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  margin: var(--sp-2) 0;
+}
+
+.map-popup__risk-badge::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.map-popup__risk-badge--suitable { color: var(--c-calm-green); background: rgba(82,214,138,0.14); }
+.map-popup__risk-badge--caution  { color: var(--c-caution-amber); background: rgba(255,182,72,0.14); }
+.map-popup__risk-badge--avoid    { color: var(--c-patrol-coral); background: rgba(255,122,89,0.16); }
+
+.map-popup__loading {
+  color: var(--c-haze-500);
+  font-size: var(--fs-xs);
+}
+
 /* ---------- Legend ---------- */
 .map-legend {
   display: flex;

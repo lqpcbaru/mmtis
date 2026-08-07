@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Marine Map — MMTIS</title>
-<meta name="description" content="Marine map: nautical chart overlay, live fishing-suitability hotspots, and an AIS vessel layer." />
+<title>Peta Operasi — MMTIS</title>
+<meta name="description" content="Peta Operasi: carta nautika, Titik Panas AI langsung, lapisan AIS/VMS, Zon Memancing, Terumbu Buatan, Kawasan Larangan, dan ciri klik-untuk-maklumat." />
 <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
 
 <link rel="stylesheet" href="../styles/variables.css" />
@@ -24,29 +24,36 @@
       <div class="brand__mark"><i class="bi bi-geo-alt" aria-hidden="true"></i></div>
       <div>
         <div class="brand__title">MMTIS</div>
-        <div class="brand__subtitle">Marine Map</div>
+        <div class="brand__subtitle">Peta Operasi</div>
       </div>
     </div>
     <div id="nav-root"></div>
   </header>
 
-  <section aria-label="Marine map">
-    <div class="section-eyebrow">Nautical Chart &amp; Hotspots</div>
+  <section aria-label="Peta operasi">
+    <div class="section-eyebrow">Carta Nautika &amp; Titik Panas</div>
+    <p style="color:var(--c-haze-300); font-size:var(--fs-sm); margin-bottom:var(--sp-3);">
+      Klik di mana-mana pada peta untuk snapshot penuh (Cuaca, Angin, Ombak, Air Pasang Surut, Bulan, Risiko dan Cadangan Operasi) bagi lokasi tersebut.
+    </p>
     <div class="map-shell glass-card">
       <div id="marine-map"></div>
     </div>
     <div class="map-legend">
-      <span class="legend-item"><i class="legend-swatch" style="background:#4a8fe0"></i> Very Low / Low suitability</span>
-      <span class="legend-item"><i class="legend-swatch" style="background:#ffb648"></i> Moderate suitability</span>
-      <span class="legend-item"><i class="legend-swatch" style="background:#ff5f5f"></i> High / Very High suitability</span>
-      <span class="legend-item"><i class="bi bi-geo-alt-fill legend-badge-icon"></i> Station reference point</span>
-      <span class="legend-item"><i class="bi bi-square-fill legend-badge-icon"></i> AIS vessel (demo)</span>
+      <span class="legend-item"><i class="legend-swatch" style="background:#4a8fe0"></i> Kesesuaian Sangat Rendah / Rendah</span>
+      <span class="legend-item"><i class="legend-swatch" style="background:#ffb648"></i> Kesesuaian Sederhana</span>
+      <span class="legend-item"><i class="legend-swatch" style="background:#ff5f5f"></i> Kesesuaian Tinggi / Sangat Tinggi</span>
+      <span class="legend-item"><i class="bi bi-geo-alt-fill legend-badge-icon"></i> Titik rujukan stesen</span>
+      <span class="legend-item"><i class="bi bi-square-fill legend-badge-icon" style="color:var(--c-caution-amber)"></i> Kapal AIS (demo)</span>
+      <span class="legend-item"><i class="bi bi-square-fill legend-badge-icon" style="color:var(--c-tide-blue)"></i> Kapal VMS (demo)</span>
+      <span class="legend-item"><i class="bi bi-square-fill legend-badge-icon" style="color:var(--c-calm-green)"></i> Terumbu buatan (demo)</span>
+      <span class="legend-item"><i class="bi bi-circle legend-badge-icon"></i> Zon memancing (ilustrasi)</span>
+      <span class="legend-item"><i class="bi bi-circle-fill legend-badge-icon" style="color:#ff5f5f"></i> Kawasan larangan (demo)</span>
     </div>
   </section>
 
   <footer class="app-footer">
-    <span>MMTIS · Marine Map · Phase 5</span>
-    <span>Hotspot zones apply the live Fishing Activity Score plus a general habitat modifier — not per-zone sensor data. AIS layer is wired to the real aisstream.io contract; demo vessels shown until an API key is configured.</span>
+    <span>MMTIS · Peta Operasi</span>
+    <span>Zon Titik Panas menggunakan Skor Aktiviti Memancing langsung ditambah pengubah habitat am — bukan data sensor setiap zon. Lapisan AIS disambung kepada kontrak aisstream.io sebenar. Lapisan VMS, Zon Memancing, Terumbu Buatan dan Kawasan Larangan adalah data demo/ilustrasi \u2014 sambungkan kepada pangkalan data rasmi Jabatan Perikanan Malaysia untuk kegunaan operasi sebenar.</span>
   </footer>
 
 </div>
